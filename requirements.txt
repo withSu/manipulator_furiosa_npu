@@ -1,0 +1,15 @@
+# Python 3.12. furiosa-llm must match the RNGD driver (results here: SDK 2026.4; bucket staircase also on 2026.3).
+furiosa-llm==2026.4.0
+furiosa-smi-py==2026.1.2
+mujoco==3.16.0
+mink==1.3.0
+numpy==2.5.3
+pillow==12.3.0
+imageio==2.38.1
+imageio-ffmpeg==0.6.0
+matplotlib==3.11.2
+tifffile==2026.10.15
+openai==2.54.0
+requests==2.32.2
+transformers==5.22.1
+# dataset download only: kagglehub==1.0.3

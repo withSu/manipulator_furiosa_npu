@@ -1,0 +1,4 @@
+{"tag": "2b4-1card", "prompt": "B", "config": "align", "conc": 1, "requests": 200, "wall_s": 29.854053958013537, "req_per_s": 6.69925767137951, "e2e_p50": 0.14388100300129736, "e2e_p95": 0.17785100470428006, "failed": 0}
+{"tag": "2b4-1card", "prompt": "B", "config": "align", "conc": 2, "requests": 200, "wall_s": 16.971076536006876, "req_per_s": 11.78475623368192, "e2e_p50": 0.16692686949681956, "e2e_p95": 0.20619797649487737, "failed": 0}
+{"tag": "2b4-1card", "prompt": "B", "config": "align", "conc": 4, "requests": 200, "wall_s": 10.507702153990977, "req_per_s": 19.033657127789553, "e2e_p50": 0.19733905750035774, "e2e_p95": 0.2873688631945697, "failed": 0}
+{"tag": "2b4-1card", "prompt": "B", "config": "align", "conc": 8, "requests": 200, "wall_s": 7.348551518996828, "req_per_s": 27.2162479208287, "e2e_p50": 0.2706619549935567, "e2e_p95": 0.3933318930081441, "failed": 0}

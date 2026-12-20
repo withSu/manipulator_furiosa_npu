@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+logs/
+cache/
+artifacts/
+dist/
+third_party/
+data/
+*.mp4

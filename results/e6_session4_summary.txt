@@ -1,0 +1,81 @@
+
+## Branch 2, RNGD (32B on 4 cards, 4B on 1 card, SDK 2026.4) (latency in ms, medians; accuracy = balanced accuracy per category)
+                                      n fail  tok   e2e   p95  ttft out   bagel  carrot  potato
+npu-32b cache on  imgfirst  base    467    0  632   576   615   259  17   0.892   0.802   0.645
+npu-32b cache on  imgfirst  align   467    0  440   573   609   255  17   0.847   0.790   0.679
+npu-32b cache on  imgfirst  align_v  467    0  440   391   410   255   7   0.847   0.798   0.679
+npu-32b cache on  textfirst base    467    0  631   579   619   262  17   0.858   0.773   0.719
+npu-32b cache on  textfirst align   467    0  439   575   612   258  17   0.841   0.777   0.744
+npu-32b cache on  textfirst align_v  467    0  439   393   412   258   7   0.830   0.780   0.753
+npu-32b cache off imgfirst  base    467    0  632   786   824   469  17   0.869   0.798   0.643
+npu-32b cache off imgfirst  align   467    0  440   573   609   255  17   0.847   0.811   0.673
+npu-32b cache off imgfirst  align_v  467    0  440   390   410   254   7   0.852   0.793   0.673
+npu-32b cache off textfirst base    467    0  631   787   825   469  17   0.869   0.777   0.719
+npu-32b cache off textfirst align   467    0  439   573   609   254  17   0.841   0.773   0.744
+npu-32b cache off textfirst align_v  467    0  439   390   409   254   7   0.824   0.773   0.735
+npu-4b cache on  imgfirst  base     467    0  632   264   313    68  17   0.756   0.795   0.629
+npu-4b cache on  imgfirst  align    467    0  440   252   296    64  17   0.801   0.822   0.596
+npu-4b cache on  imgfirst  align_v  467    0  440   150   172    64   7   0.807   0.822   0.601
+npu-4b cache on  textfirst base     467    0  631   282   318    68  20   0.773   0.720   0.639
+npu-4b cache on  textfirst align    467    0  439   260   310    64  17   0.812   0.716   0.674
+npu-4b cache on  textfirst align_v  467    0  439   150   172    64   7   0.790   0.712   0.679
+npu-4b cache off imgfirst  base     467    0  632   313   368   114  17   0.739   0.795   0.629
+npu-4b cache off imgfirst  align    467    0  440   254   308    66  17   0.790   0.814   0.601
+npu-4b cache off imgfirst  align_v  467    0  440   152   199    66   7   0.790   0.822   0.607
+npu-4b cache off textfirst base     467    0  631   326   380   114  20   0.761   0.720   0.630
+npu-4b cache off textfirst align    467    0  439   260   318    66  17   0.812   0.705   0.679
+npu-4b cache off textfirst align_v  467    0  439   152   203    66   7   0.807   0.712   0.679
+
+prefix cache gain (TTFT off - on, ms) / textfirst gain (TTFT imgfirst - textfirst, cache on, ms)
+  npu-32b    base     cache:  +210 /  +207 (imgfirst / textfirst)   textfirst:    -3
+  npu-32b    align    cache:    -0 /    -3 (imgfirst / textfirst)   textfirst:    -3
+  npu-32b    align_v  cache:    -1 /    -3 (imgfirst / textfirst)   textfirst:    -2
+  npu-4b     base     cache:   +46 /   +46 (imgfirst / textfirst)   textfirst:    +0
+  npu-4b     align    cache:    +3 /    +2 (imgfirst / textfirst)   textfirst:    -0
+  npu-4b     align_v  cache:    +3 /    +2 (imgfirst / textfirst)   textfirst:    -0
+
+## Branch 2, GPU (RTX PRO 6000, vLLM) (latency in ms, medians; accuracy = balanced accuracy per category)
+                                      n fail  tok   e2e   p95  ttft out   bagel  carrot  potato
+gpu-32b cache on  imgfirst  base    467    0  632   892   954   105  17   0.886   0.781   0.637
+gpu-32b cache on  imgfirst  align   467    0  440   892   951   102  17   0.858   0.811   0.668
+gpu-32b cache on  imgfirst  align_v  467    0  440   415   435   102   7   0.869   0.811   0.681
+gpu-32b cache on  textfirst base    467    0  631   889   952   101  17   0.869   0.803   0.719
+gpu-32b cache on  textfirst align   467    0  439   888   949    99  17   0.835   0.780   0.750
+gpu-32b cache on  textfirst align_v  467    0  439   412   432    99   7   0.830   0.777   0.759
+gpu-32b cache off imgfirst  base    467    0  632   935   999   149  17   0.886   0.781   0.637
+gpu-32b cache off imgfirst  align   467    0  440   908   969   119  17   0.864   0.811   0.688
+gpu-32b cache off imgfirst  align_v  467    0  440   432   453   119   7   0.869   0.820   0.697
+gpu-32b cache off textfirst base    467    0  631   935   999   149  17   0.875   0.795   0.719
+gpu-32b cache off textfirst align   467    0  439   907   970   119  17   0.835   0.777   0.759
+gpu-32b cache off textfirst align_v  467    0  439   432   452   119   7   0.830   0.780   0.759
+gpu-4b cache on  imgfirst  base     467    0  632   186   228    34  17   0.750   0.792   0.623
+gpu-4b cache on  imgfirst  align    467    0  440   182   215    33  17   0.790   0.822   0.601
+gpu-4b cache on  imgfirst  align_v  467    0  440   108   127    33   7   0.784   0.826   0.601
+gpu-4b cache on  textfirst base     467    0  631   199   229    33  20   0.756   0.708   0.649
+gpu-4b cache on  textfirst align    467    0  439   189   217    32  18   0.807   0.708   0.688
+gpu-4b cache on  textfirst align_v  467    0  439   107   126    32   7   0.801   0.708   0.699
+gpu-4b cache off imgfirst  base     467    0  632   194   232    43  17   0.750   0.792   0.629
+gpu-4b cache off imgfirst  align    467    0  440   184   217    36  17   0.790   0.822   0.601
+gpu-4b cache off imgfirst  align_v  467    0  440   110   129    35   7   0.790   0.826   0.601
+gpu-4b cache off textfirst base     467    0  631   207   239    43  20   0.756   0.705   0.639
+gpu-4b cache off textfirst align    467    0  439   191   218    35  18   0.795   0.708   0.703
+gpu-4b cache off textfirst align_v  467    0  439   110   129    35   7   0.812   0.705   0.703
+
+prefix cache gain (TTFT off - on, ms) / textfirst gain (TTFT imgfirst - textfirst, cache on, ms)
+  gpu-32b    base     cache:   +44 /   +47 (imgfirst / textfirst)   textfirst:    +3
+  gpu-32b    align    cache:   +18 /   +20 (imgfirst / textfirst)   textfirst:    +3
+  gpu-32b    align_v  cache:   +18 /   +20 (imgfirst / textfirst)   textfirst:    +3
+  gpu-4b     base     cache:    +8 /   +10 (imgfirst / textfirst)   textfirst:    +1
+  gpu-4b     align    cache:    +3 /    +4 (imgfirst / textfirst)   textfirst:    +1
+  gpu-4b     align_v  cache:    +3 /    +4 (imgfirst / textfirst)   textfirst:    +1
+
+## Query size, RNGD 32B, textfirst, cache on
+                                      n fail  tok   e2e   p95  ttft out   bagel  carrot  potato
+align_v (query 512 px)              467    0  439   393   411   258   7   0.830   0.780   0.753
+q448_v (query 448 px)               467    0  379   287   300   158   7   0.818   0.758   0.764
+q384_v (query 384 px)               467    0  327   274   283   149   7   0.898   0.765   0.746
+q320_v (query 320 px)               467    0  283   211   219    92   7   0.875   0.746   0.712
+fit256_v (query 256 px)             467    0  247   200   207    85   7   0.852   0.742   0.679
+
+## 32B image-only prefill staircase, NPU session 5 (prompt tokens: server TTFT ms)
+  85:75 102:78 121:75 142:125 165:126 190:125 217:125 246:125 277:236 309:234 310:235 345:234 382:233 413:232 421:232 462:231 471:231 505:231 533:449 550:448 597:446 646:445 697:445 750:442 805:441 862:442 921:443 982:441 1045:514
